@@ -1,0 +1,76 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const sections = [
+{
+label: "Menulis",
+title: "Merapikan arsip cerita & catatan harian",
+description:
+"Mengumpulkan tulisan perjalanan, catatan cara merangkai draf, dan pengamatan sehari-hari ke dalam ruang baca yang tenang tanpa distraksi.",
+linkText: "Lihat catatan",
+linkHref: "/notes",
+external: false,
+},
+{
+label: "Keseharian",
+title: "Kebun, administrasi warga & perjalanan",
+description:
+"Mengurus lahan hortikultura, mendampingi administrasi kelompok tani dan karang taruna, serta menjalankan angkutan penumpang minibus.",
+linkText: "Kembali ke beranda",
+linkHref: "/",
+external: false,
+},
+];
+---
+
+<BaseLayout title="Now — Rio Aria" description="Hal-hal yang sedang fokus dikerjakan saat ini.">
+<section class="pt-4">
+<h1 class="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-[2.6rem]">
+Now
+</h1>
+
+<p class="mt-4 max-w-xl text-[1rem] leading-[1.7] text-muted-foreground">
+Potret singkat tentang hal-hal yang sedang menyita waktu dan perhatian saya
+saat ini—terinspirasi dari konsep halaman <a href="https://nownownow.com" target="_blank" rel="noreferrer" class="link-underline text-foreground">nownownow.com ↗</a>.
+</p>
+
+<p class="mt-4 flex items-center gap-2 font-mono text-xs text-muted-foreground">
+<span class="inline-block h-2 w-2 rounded-full bg-primary"></span>
+<span>Last updated Dec 8, 2026</span>
+</p>
+
+<div class="mt-10 divide-y divide-border border-t border-border">
+{
+sections.map((item) => (
+<div class="grid grid-cols-1 gap-2 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+<div class="text-sm text-muted-foreground">{item.label}</div>
+<div>
+<h2 class="font-serif text-lg font-medium text-foreground">
+{item.title}
+</h2>
+<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+{item.description}
+</p>
+<a
+href={item.linkHref}
+target={item.external ? "_blank" : undefined}
+rel={item.external ? "noreferrer" : undefined}
+class="link-underline mt-3 inline-flex items-center gap-1 text-sm text-foreground"
+>
+<span>{item.linkText}</span>
+<span class="text-xs">↗</span>
+</a>
+</div>
+</div>
+))
+}
+
+<div class="grid grid-cols-1 gap-2 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+<div class="text-sm text-muted-foreground">Oprekan</div>
+<p class="font-serif text-base text-muted-foreground">
+Situs statis Astro, catatan tulisan pribadi, dan dokumentasi lapangan
+</p>
+</div>
+</div>
+</section>
+</BaseLayout>

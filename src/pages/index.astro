@@ -1,16 +1,81 @@
----
+﻿---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const tulisanTerbaru = (await getCollection("notes", ({ data }) => !data.draft))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Rio Aria">
+	<section class="pt-4 pb-16">
+		<h1 class="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-[2.6rem]">
+			Rio Aria
+		</h1>
+
+		<p class="mt-2.5 flex items-center gap-2 font-mono text-xs text-muted-foreground">
+			<span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+			Magelang, Jawa Tengah
+		</p>
+
+		<div class="mt-6 space-y-5 text-[1.02rem] leading-[1.75] text-foreground/90">
+			<p>
+				Halo, saya Rio. Ini ruang pribadi tempat saya menyimpan tulisan, cerita
+				perjalanan, dan catatan keseharian — mulai dari urusan kebun, oprek
+				"server" rumahan, sampai hal-hal kecil yang sayang kalau lewat begitu saja.
+			</p>
+			<p>
+				Selain menulis, saya juga mengelola <a href="#tulisan" class="link-underline">Aria Putra Tunggal </a>
+				dan aktif di kegiatan sosial seperti Karang Taruna serta kelompok tani di desa. Semua catatan
+				di situs ini dibangun pelan-pelan agar ringan dan nyaman dibaca.
+			</p>
+		</div>
+
+		<div class="mt-8 flex flex-wrap items-center gap-3">
+			<a
+				href="/notes"
+				class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+			>
+				Baca tulisan
+			</a>
+			<a
+				href="/now"
+				class="inline-flex items-center gap-1.5 rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-opacity hover:opacity-90"
+			>
+				Sedang dikerjakan <span>↗</span>
+			</a>
+		</div>
+	</section>
+
+	<section id="tulisan" class="pt-4">
+		<h2 class="font-serif text-2xl font-semibold tracking-tight text-foreground">
+			Tulisan Terbaru
+		</h2>
+		<p class="mt-1.5 text-sm text-muted-foreground">
+			Kumpulan cerita perjalanan, catatan cara menulis, dan arsip pemikiran.
+		</p>
+
+		<div class="mt-6 divide-y divide-border border-t border-border">
+			{
+				tulisanTerbaru.map((item) => (
+					<a
+						href={`/notes/${item.id}`}
+						class="group block py-5 transition-colors"
+					>
+						<div class="flex items-baseline justify-between gap-4">
+							<h3 class="font-serif text-lg font-medium text-foreground transition-colors group-hover:text-primary">
+								{item.data.title} <span class="text-xs text-muted-foreground">↗</span>
+							</h3>
+							<span class="shrink-0 text-xs text-muted-foreground">
+								{item.data.category}
+							</span>
+						</div>
+						<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+							{item.data.description}
+						</p>
+					</a>
+				))
+			}
+		</div>
+	</section>
+</BaseLayout>
