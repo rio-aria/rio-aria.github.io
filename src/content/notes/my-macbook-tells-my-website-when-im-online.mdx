@@ -1,0 +1,28 @@
+﻿---
+title: "Status Online di Website Saya, Diatur dari MacBook"
+description: "Titik hijau di bawah nama saya yang saya nyalakan dari menu bar macOS."
+pubDate: 2026-11-07
+category: "Oprekan"
+---
+
+Sekarang ada titik hijau kecil di bawah nama saya di halaman depan. Di sebelahnya cuma satu kata: **Online**.
+
+Titik itu tidak nyambung ke akun login, aplikasi chat, atau kalender. Dia nyambung ke MacBook saya. Klik satu lingkaran di menu bar macOS, beberapa detik kemudian status berubah jadi online. Begitu laptopnya *sleep*, titiknya jadi abu-abu dan tulisannya berubah jadi "Terakhir aktif 12 menit yang lalu".
+
+## Pendahuluan
+
+Idenya sederhana: status online yang bisa saya nyalakan dan matikan dari MacBook, tanpa perlu buka aplikasi apa pun.
+
+Tapi ada satu syarat tambahan. Mesin pencari juga harus bisa melihatnya. Situs ini statis: semua halamannya sudah di-*build* oleh Astro sebelum di-*deploy*. Kalau statusnya baru muncul setelah JavaScript jalan, *crawler* tidak akan pernah melihatnya.
+
+## Tombol di Menu Bar
+
+Di Mac ada ekstensi Raycast mode `menu-bar` yang bisa jalan berkala memakai `interval`. Tiap kali jalan otomatis, dia mengirim `ping`, sedangkan item di menu mengirim `on` atau `off`.
+
+## HTML Statis, Status Terkini
+
+Status disisipkan ke HTML di sisi server/middleware saat request datang, lalu diperbarui secara berkala di browser kalau tab-nya sedang terbuka.
+
+## Penutup
+
+Sekarang kalau titiknya hijau, berarti sedang aktif di depan laptop. Kalau abu-abu, tulisan di sebelahnya menunjukkan kapan terakhir aktif.
